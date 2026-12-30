@@ -1,0 +1,16 @@
+!pip install -q rocketpy pandas numpy matplotlib seaborn folium
+
+import datetime
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from rocketpy import Environment, SolidMotor, Rocket, Flight
+from rocketpy.simulation import MonteCarlo
+from rocketpy.stochastic import (
+    StochasticEnvironment,
+    StochasticSolidMotor,
+    StochasticRocket,
+    StochasticFlight,
+)
