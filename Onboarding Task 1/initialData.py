@@ -1,3 +1,23 @@
+import datetime
+from pathlib import Path
+from urllib.request import urlopen
+
+from rocketpy import Environment, Flight, Rocket, SolidMotor
+
+DATA_DIRECTORY = Path(__file__).resolve().parent
+DATA_URLS = {
+    "NACA0012-radians.txt": "https://raw.githubusercontent.com/RocketPy-Team/RocketPy/master/data/airfoils/NACA0012-radians.txt",
+    "Cesaroni_M1670.eng": "https://raw.githubusercontent.com/RocketPy-Team/RocketPy/master/data/motors/cesaroni/Cesaroni_M1670.eng",
+    "powerOffDragCurve.csv": "https://raw.githubusercontent.com/RocketPy-Team/RocketPy/master/data/rockets/calisto/powerOffDragCurve.csv",
+    "powerOnDragCurve.csv": "https://raw.githubusercontent.com/RocketPy-Team/RocketPy/master/data/rockets/calisto/powerOnDragCurve.csv",
+}
+
+for filename, url in DATA_URLS.items():
+    data_file = DATA_DIRECTORY / filename
+    if not data_file.exists():
+        with urlopen(url) as response:
+            data_file.write_bytes(response.read())
+
 # 1. Environment
 env = Environment(
     latitude=35.3472,
@@ -10,7 +30,7 @@ env.set_atmospheric_model(type="Forecast", file="GFS")
 
 # 2. SolidMotor
 Pro75M1670 = SolidMotor(
-    thrust_source="Cesaroni_M1670.eng",
+    thrust_source=str(DATA_DIRECTORY / "Cesaroni_M1670.eng"),
     dry_mass=1.815,
     dry_inertia=(0.125, 0.125, 0.002),
     nozzle_radius=33 / 1000,
@@ -34,8 +54,8 @@ calisto = Rocket(
     radius=127 / 2000,
     mass=14.426,
     inertia=(6.321, 6.321, 0.034),
-    power_off_drag="powerOffDragCurve.csv",
-    power_on_drag="powerOnDragCurve.csv",
+    power_off_drag=str(DATA_DIRECTORY / "powerOffDragCurve.csv"),
+    power_on_drag=str(DATA_DIRECTORY / "powerOnDragCurve.csv"),
     center_of_mass_without_motor=0,
     coordinate_system_orientation="tail_to_nose",
 )
@@ -60,7 +80,7 @@ fin_set = calisto.add_trapezoidal_fins(
     span=0.110,
     position=-1.04956,
     cant_angle=0.5,
-    airfoil=("NACA0012-radians.txt", "radians"),
+    airfoil=(str(DATA_DIRECTORY / "NACA0012-radians.txt"), "radians"),
 )
 
 # 3.e Tail
