@@ -1,0 +1,1 @@
+The following code defines the `Environment`, `SolidMotor`, `Rocket`, and `Flight` for a sample trajectory analysis of the Calisto rocket. 
