@@ -2,14 +2,14 @@ import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
+from OnboardingTask1.simParamData import env, Pro75M1670, calisto, test_flight
+
 from rocketpy.stochastic import (
     StochasticEnvironment,
     StochasticSolidMotor,
     StochasticRocket,
     StochasticFlight,
 )
-
-from OnboardingTask1.simParamData import env, Pro75M1670, calisto, test_flight
 
 stochastic_env = StochasticEnvironment(
     environment=env,
