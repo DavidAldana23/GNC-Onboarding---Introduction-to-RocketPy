@@ -1,0 +1,9 @@
+RocketPy's `MonteCarlo` class accepts a `data_collector` dictionary so you can log custom per-flight metrics alongside standard exports.
+
+**Task 2**
+1. Write **3 custom callback functions** our team needs before flight readiness review:
+* Max dynamic pressure
+* Static stability margin at rail exit
+* Horizontal drift from apogee to landing
+2. Run the number of simulations `sim_count`, then load the results into `pandas.DataFrame`. If Colab can't handle this amount of sims, feel free to try less.
+3. Find stats abt the simulations (such as mean, std, 5th/95th percentiles) and create a correlation matrix to identify which uncertainty affects apogee the most.
