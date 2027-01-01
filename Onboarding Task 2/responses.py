@@ -9,6 +9,8 @@ from rocketpy.stochastic import (
     StochasticFlight,
 )
 
+from Onboarding_Task_1.simParamData import env, Pro75M1670, calisto, test_flight
+
 stochastic_env = StochasticEnvironment(
     environment=env,
     # TODO: Add realistic uncertainties (e.g., ensemble_member list if using ensemble weather,
