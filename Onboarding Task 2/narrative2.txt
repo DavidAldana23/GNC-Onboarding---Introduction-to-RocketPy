@@ -1,0 +1,6 @@
+Real life always contains uncertainty, and we have to be careful to account for this in rocketry. I know you said you don't want to do engineering, but knowledge of the subject matter (this case being rocketry) is important for any project being pursued. RocketPy lets you introduce uncertainties in various aspects of your project  with the the `Stochastic` class. Some objects within this class include `StochasticEnvironment`, `StochasticSolidMotor`, `StochasticRocket`, and `StochasticFlight`.
+
+**Task 1**
+1. Complete the stochastic objects in the next cell and inspect their attributes with `.visualize_attributes()`.
+2. For each object, name **1 parameter you kept fixed** and justify it.
+3. For each object, include uncertainties in **2–3 parameters**, choose a distribution (`normal`, `uniform`, etc.) and spread, and justify your selection.
