@@ -9,7 +9,7 @@ from rocketpy.stochastic import (
     StochasticFlight,
 )
 
-from Onboarding_Task_1.simParamData import env, Pro75M1670, calisto, test_flight
+from OnboardingTask1.simParamData import env, Pro75M1670, calisto, test_flight
 
 stochastic_env = StochasticEnvironment(
     environment=env,
