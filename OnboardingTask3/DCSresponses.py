@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-from OnboardingTask2.responses import stochastic_env, stochastic_rocket, stochastic_flight
+from OnboardingTask2.SJSPcresponses import stochastic_env, stochastic_rocket, stochastic_flight
 
 from rocketpy import MonteCarlo
 
